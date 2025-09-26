@@ -20,18 +20,18 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(INTERRUPT), changeMode, FALLING);
   pinMode(IR_SENSOR, INPUT);
   servo1.attach(SERVO1);
-  servo1.write(180);
+  servo1.write(INITIAL_SERVO1_POS);
   servo2.attach(SERVO2);
-  servo2.write(180);
+  servo2.write(INITIAL_SERVO2_POS);
 }
 
 void loop() {
   // needs to sweep fully on one axis and then move one direction more the other way and then fully sweep again and repeat
   if (mode == 1 && servo_scan_complete == false) {
-    for (pos_servo2 = 170; pos_servo2 >100; pos_servo2 -= 10) {
+    for (pos_servo2 = INITIAL_SERVO1_POS; pos_servo2 >100; pos_servo2 -= 10) {
       servo2.write(pos_servo2);
       delay(50);
-      for (pos_servo1 = 180; pos_servo1 >145; pos_servo1 -= 0.5) {
+      for (pos_servo1 = INITIAL_SERVO2_POS; pos_servo1 >145; pos_servo1 -= 0.5) {
           servo1.write(pos_servo1);
           Serial.println(analogRead(IR_SENSOR));
           delay(30);
